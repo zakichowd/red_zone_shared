@@ -16,8 +16,6 @@ from ultralytics import YOLO
 import csv
 import torch
 
-_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-
 YOLO_DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
 
 
@@ -177,7 +175,7 @@ class Config:
     BLUR_HANDLE_RADIUS = round(6 * UI_SCALE)
     BLUR_HANDLE_HIT    = round(12 * UI_SCALE)
 
-    FACE_MODEL_PATH        = os.path.join(_SCRIPT_DIR, "models", "face_detection_yunet_2023mar.onnx")
+    FACE_MODEL_PATH        = "C:/Users/chowd/yolosave/face_detection_yunet_2023mar.onnx"
     FACE_CONFIDENCE        = 0.6
     FACE_NMS_THRESHOLD     = 0.3
     FACE_TOP_K             = 5000
