@@ -20,9 +20,9 @@ _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 YOLO_DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
 if YOLO_DEVICE == "cuda:0":
-    print(f"GPU detected: {torch.cuda.get_device_name(0)} — running YOLO models on GPU")
+    print(f"{torch.cuda.get_device_name(0)} running YOLO models on GPU")
 else:
-    print("No CUDA GPU detected — running YOLO models on CPU")
+    print("No CUDA GPU, running YOLO models on CPU")
 
 
 @dataclass
@@ -338,11 +338,11 @@ class FaceBlurDetector:
                 self.detector.setBackendAndTarget(
                     cv2.dnn.DNN_BACKEND_CUDA, cv2.dnn.DNN_TARGET_CUDA
                 )
-                print("Face blur model running on GPU (CUDA backend)")
+                print("Face blur model running on GPU")
             else:
-                print("Face blur model running on CPU (OpenCV build has no CUDA support)")
+                print("Face blur model running on CPU")
         except Exception:
-            print("Face blur model running on CPU (CUDA backend unavailable in this OpenCV build)")
+            print("Face blur model running on CPU")
 
     def blur_faces(self, frame: np.ndarray) -> Tuple[np.ndarray, List[BoundingBox]]:
         blurred_boxes: List[BoundingBox] = []
@@ -752,10 +752,9 @@ class CameraStream:
 
             consecutive_failures += 1
             if consecutive_failures == 1:
-                print("Camera read failed, retrying...")
+                print("Camera read failed")
             if consecutive_failures >= Config.CAMERA_MAX_CONSECUTIVE_FAILURES:
-                print(f"Camera read failed {consecutive_failures} times in a "
-                      f"row — giving up")
+                print(f"Camera read failed {consecutive_failures}")
                 with self._lock:
                     self._ret = False
                 break
